@@ -1,0 +1,7 @@
+Anansi NEWS
+
+* Version 0.1.0 (2026-12-04)
+
+First draft.  Curriculum, common-word, prose, adaptive and baseline
+drills; strict and free modes; local SQLite history; runs on Windows
+and Linux with the standard library alone.

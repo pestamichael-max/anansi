@@ -1,0 +1,26 @@
+2026-12-27  Griswold & Hamilton
+
+	* anansi/terminal.py (Terminal._read_key_posix): Keep every key when
+	several arrive in one read; formerly all but the first were lost.
+	(Terminal._fill, Terminal._take, Terminal._escape_length): New.
+	* tests/test_anansi.py (PosixInputTests): New.  Four tests.
+	* DESIGN-SPEC.md: Reword purpose and platforms; now 23 tests.
+	* LICENSE, NOTICE: New files.  Apache License 2.0.
+
+2026-12-04  Griswold & Hamilton
+
+	* anansi/__init__.py: New package; version 0.1.0.
+	* anansi/terminal.py: New.  Raw key input via msvcrt (Windows) and
+	termios/select (POSIX); VT mode enabled on the Windows console.
+	* anansi/engine.py: New.  Strict and free drill sessions; gross and
+	net WPM, accuracy, per-key and per-bigram tallies.
+	* anansi/lessons.py: New.  Fourteen-stage QWERTY curriculum, common
+	words, original passages, pangrams, adaptive text.
+	* anansi/store.py: New.  SQLite store with numbered migrations
+	recorded in schema_log with ISO 8601 UTC timestamps.
+	* anansi/ui.py: New.  Menu, in-place drill rendering, results,
+	history with sparkline and weakest keys.
+	* anansi/cli.py: New.  --db, --free, --no-colour, --help, --version;
+	GNU-style diagnostics and exit statuses.
+	* tests/test_anansi.py: New.  Nineteen unit tests.
+	* README, NEWS, DESIGN-SPEC.md: New.

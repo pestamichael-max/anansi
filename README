@@ -1,0 +1,66 @@
+Anansi (GH-ANANSI-001) -- a touch-typing trainer for the terminal
+=================================================================
+
+Anansi is a keyboard instructor of modest dimensions: graduated lessons
+from the home row outward, common-word and prose drills, a sixty-second
+baseline test, an adaptive drill that dwells upon your own habitual
+stumbles, and a ledger of every session kept in a local SQLite file.
+It requires nothing but Python 3.8 or later, and runs alike on Windows
+and Linux.
+
+
+Running it
+----------
+
+Unpack the folder anywhere, open a terminal inside it, and run:
+
+    Linux:    python3 -m anansi
+    Windows:  py -m anansi        (or: python -m anansi)
+
+On Windows, use Windows Terminal or PowerShell for proper colour; on the
+older console, colour is enabled automatically where the console allows.
+If the colours misbehave anywhere, add --no-colour.
+
+Options:
+
+    --db PATH     keep statistics at PATH instead of the default
+    --free        start in free mode (errors stand, Backspace erases)
+    --no-colour   plain monochrome output
+    --help        list the options
+    --version     print the version
+
+Each installation keeps its own statistics and knows of no other.
+Default locations:
+
+    Windows:  %APPDATA%\anansi\anansi.sqlite3
+    Linux:    ~/.local/share/anansi/anansi.sqlite3
+
+
+How to use it well
+------------------
+
+1. Take the baseline test (menu 5) on day one, and again once a week.
+2. Work through the Lessons (menu 1) in order, a few sessions per stage,
+   and do not advance until you hold 95% accuracy without looking down.
+3. Stay in STRICT mode (the default) until the curriculum is done: it
+   makes every miss be corrected on the spot, which builds accuracy,
+   and accuracy is what speed is later made of.
+4. Once you have some history, open "Your weak spots" (menu 4) at the
+   end of each session.
+5. Ten to fifteen minutes a day outweighs an hour on Sunday.
+
+Keys during a drill: type the text; Esc (or Ctrl-C) abandons it.
+The highlighted (reverse-video) character is the next one to type; a
+red mark is a miss; a middle dot stands for an expected space.
+
+
+Layout of the source
+--------------------
+
+    anansi/terminal.py   raw keys and ANSI output, Windows and POSIX
+    anansi/engine.py     one drill session and its metrics (pure)
+    anansi/lessons.py    curriculum and text generation
+    anansi/store.py      SQLite history with ISO 8601 schema log
+    anansi/ui.py         menus, live drill screen, history view
+    anansi/cli.py        options, GNU-style diagnostics, entry point
+    tests/               unit tests: python -m unittest discover -s tests
